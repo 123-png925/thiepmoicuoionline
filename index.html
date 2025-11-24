@@ -1,721 +1,1816 @@
+<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Thiệp Mời Đám Cưới</title>
+<title>Thiệp cưới Văn Đông & Hà Thu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
-body {
-  font-family: "Segoe UI", Arial, sans-serif;
-  background: #f7e6ee;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  min-height: 100vh;
-  margin: 0;
-  padding: 20px 0;
+/* Countdown styles */
+.countdown {
+    background: rgba(74, 59, 46, 0.9);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px auto;
+    max-width: 500px;
 }
-.card-outer {
-  width: 100%;
-  max-width: 420px;
-  background: #d6002f;
-  background-image: 
-    radial-gradient(circle at 25% 25%, rgba(255,204,0,0.1) 0%, transparent 50%),
-    radial-gradient(circle at 75% 75%, rgba(255,204,0,0.1) 0%, transparent 50%);
-  position: relative;
-  margin-top: 32px;
-  clip-path: polygon(50% 0, 100% 6%, 100% 100%, 0 100%, 0 6%);
-  box-shadow: 0 8px 32px rgba(130,38,89,0.25);
-  padding: 10px;
-}
-.card-outer::before {
-  content: '🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉';
-  position: absolute;
-  top: 5px;
-  left: 0;
-  right: 0;
-  font-size: 20px;
-  opacity: 0.6;
-  color: #ffcc00;
-  pointer-events: none;
-  text-align: center;
-  letter-spacing: 10px;
-}
-.card-outer::after {
-  content: '🦅🦅🦅🦅🦅🦅🦅🦅🦅🦅';
-  position: absolute;
-  bottom: 5px;
-  left: 0;
-  right: 0;
-  font-size: 20px;
-  opacity: 0.6;
-  color: #ffcc00;
-  pointer-events: none;
-  text-align: center;
-  letter-spacing: 10px;
-}
-.card {
-  width: 100%;
-  position: relative;
-  background: #d6002f;
-  border-radius: 8px;
-  overflow: hidden;
-}
-.cover {
-  width: 100%;
-  background: #fff;
-  padding: 20px 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transition: all 0.5s ease;
-}
-.cover.hide {
-  max-height: 0;
-  padding: 0;
-  opacity: 0;
-  overflow: hidden;
-}
-.cover-content {
-  width: 95%;
-  margin: 0 auto;
-  background: #fff;
-  border-radius: 6px;
-  padding: 20px 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.cover-title {
-  font-size: 24px;
-  font-family: 'Segoe Script', cursive;
-  color: #d6002f;
-  margin-bottom: 12px;
-  margin-top: 8px;
-  font-weight: bold;
-  text-align: center;
-}
-.cover .date {
-  font-size: 16px;
-  color: #d6002f;
-  margin-bottom: 8px;
-  text-align: center;
-  font-weight: bold;
-}
-.cover .names {
-  font-size: 18px;
-  color: #d6002f;
-  font-weight: bold;
-  margin-bottom: 15px;
-  text-align: center;
-}
-.cover .invite-to {
-  font-size: 15px;
-  color: #b21c5c;
-  margin-bottom: 15px;
-  text-align: center;
-}
-#guestNameDisplay {
-  font-size: 20px;
-  font-weight: bold;
-  color: #000;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  display: block;
-  margin-top: 8px;
-  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
-}
-.btn-open {
-  margin: 20px 0;
-  padding: 12px 30px;
-  background: #b21c5c;
-  color: white;
-  border: none;
-  border-radius: 25px;
-  cursor: pointer;
-  font-size: 16px;
-  text-align: center;
-  box-shadow: 0 4px 12px rgba(178,28,92,0.3);
-  transition: all 0.3s;
-}
-.btn-open:hover {
-  background: #d6002f;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(178,28,92,0.4);
-}
-.cover-photo {
-  width: 100%;
-  max-width: 250px;
-  border-radius: 8px;
-  margin-top: 15px;
-  box-shadow: 0 4px 12px rgba(130,38,89,0.15);
-  object-fit: cover;
-}
-.inside {
-  width: 100%;
-  background: #fff;
-  padding: 0;
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: all 0.8s ease;
-}
-.inside.show {
-  max-height: 4000px;
-  opacity: 1;
-  padding: 20px 10px;
-}
-.inside-content {
-  width: 100%;
-  max-width: 90%;
-  margin: 0 auto;
-  background: #fff;
-  border-radius: 6px;
-  padding: 12px;
-  text-align: center;
-  position: relative;
-}
-.contact-info-header {
-  position: absolute;
-  top: -40px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 12px;
-  color: black;
-  font-weight: bold;
-  text-align: center;
-  line-height: 1.3;
-  z-index: 100;
-}
-.contact-info-header-cover {
-  position: absolute;
-  top: 35px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 12px;
-  color: black;
-  font-weight: bold;
-  text-align: center;
-  line-height: 1.3;
-  z-index: 100;
-}
-.facebook-info {
-  margin-top: 20px;
-  padding: 10px;
-  background: #f0f8ff;
-  border-radius: 8px;
-  border: 1px solid #d6002f;
-  font-size: 14px;
-  color: #333;
-  text-align: center;
-}
-.name-input-section {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  background: linear-gradient(135deg, #f7e6ee 0%, #d6002f 100%);
-  padding: 20px;
-}
-.input-container {
-  background: white;
-  padding: 40px;
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(214, 0, 47, 0.3);
-  text-align: center;
-  max-width: 400px;
-  width: 100%;
-}
-.input-container h3 {
-  color: #d6002f;
-  margin-bottom: 15px;
-  font-size: 24px;
-}
-.input-container p {
-  color: #666;
-  margin-bottom: 20px;
-  font-size: 16px;
-}
-.input-container input {
-  width: 100%;
-  padding: 15px;
-  border: 2px solid #d6002f;
-  border-radius: 10px;
-  font-size: 16px;
-  margin-bottom: 20px;
-  text-align: center;
-  box-sizing: border-box;
-}
-.input-container input:focus {
-  outline: none;
-  border-color: #b21c5c;
-  box-shadow: 0 0 10px rgba(214, 0, 47, 0.3);
-}
-.input-container button {
-  background: #d6002f;
-  color: white;
-  border: none;
-  padding: 15px 30px;
-  border-radius: 25px;
-  font-size: 16px;
-  cursor: pointer;
-  transition: all 0.3s;
-  box-shadow: 0 4px 15px rgba(214, 0, 47, 0.3);
-}
-.input-container button:hover {
-  background: #b21c5c;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(214, 0, 47, 0.4);
-}
-.photo-upload-section {
-  margin: 20px 0;
-}
-.photo-label {
-  display: block;
-  color: #d6002f;
-  font-weight: bold;
-  margin-bottom: 10px;
-  font-size: 14px;
-}
-.photo-upload-section input[type="file"] {
-  display: none;
-}
-.photo-preview {
-  width: 200px;
-  height: 150px;
-  border: 2px dashed #d6002f;
-  border-radius: 10px;
-  margin: 10px auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.3s;
-  position: relative;
-  overflow: hidden;
-}
-.photo-preview:hover {
-  border-color: #b21c5c;
-  background: rgba(214, 0, 47, 0.05);
-}
-.photo-preview img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 8px;
-}
-.upload-text {
-  color: #666;
-  font-size: 14px;
-  text-align: center;
-  margin: 0;
-}
-.inside h2 {
-  font-size: 20px;
-  color: #d6002f;
-  margin-bottom: 15px;
-  font-weight: bold;
-  text-align: center;
-}
-.inside .highlight {
-  font-weight: bold;
-  color: #b21c5c;
-  font-size: 18px;
-  margin: 12px 0;
-  text-align: center;
-}
-.inside p, .inside div {
-  font-size: 14px;
-  line-height: 1.6;
-  margin-bottom: 8px;
-  color: #333;
-}
-.divider {
-  width: 50%;
-  margin: 15px auto;
-  border: 0;
-  border-top: 2px solid #d6002f;
-}
-.qr-image {
-  width: 160px;
-  height: 160px;
-  border-radius: 12px;
-  border: 2px solid #d6002f;
-  box-shadow: 0 4px 12px rgba(130,38,89,0.2);
-  margin: 15px auto 10px auto;
-  display: block;
-}
-.bank-info {
-  margin-top: 10px;
-  padding: 15px;
-  background: #fff6fa;
-  border-radius: 8px;
-  border: 1px solid #f3c6d2;
-  font-size: 14px;
-  line-height: 1.8;
-}
-@media (max-width: 480px) {
-  .card-outer {
-    max-width: 100vw;
-    margin: 10px;
-    padding: 5px;
-  }
-  .cover-title {
+.countdown-title {
     font-size: 18px;
-  }
-  .cover .names {
+    margin-bottom: 15px;
+    font-weight: normal;
+}
+.countdown-timer {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+.countdown-item {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+  /* Slightly larger text for Giải an ủi */
+  .wheel-item:nth-child(7) .wheel-text {
     font-size: 14px;
+    bottom: 65px;
+    transform: translateX(-50%) rotate(25.7deg);
   }
-  .btn-open {
-    padding: 8px 15px;
+.countdown-number {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.countdown-label {
     font-size: 12px;
-  }
-  .inside h2 {
-    font-size: 16px;
-  }
-  .qr-image {
-    width: 120px;
-    height: 120px;
-  }
-  .cover-photo {
-    max-width: 200px;
-  }
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
-@media (min-width: 481px) and (max-width: 768px) {
-  .card-outer {
-    max-width: 90vw;
-  }
-  .cover-photo {
-    max-width: 220px;
-  }
+/* Timeline styles */
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
 }
-
-@media (min-width: 769px) and (max-width: 1024px) {
-  .card-outer {
-    max-width: 80vw;
-  }
-  .inside .highlight {
+.timeline:before {
+    content: '';
+    position: absolute;
+    width: 2px;
+    background-color: #d2c5b8;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -1px;
+}
+.timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    width: 50%;
+    box-sizing: border-box;
+    margin: 0;
+}
+.timeline-item:nth-child(odd) {
+    left: 0;
+    text-align: right;
+    padding-right: 60px;
+}
+.timeline-item:nth-child(even) {
+    left: 50%;
+    text-align: left;
+    padding-left: 60px;
+}
+.timeline-content {
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.timeline-date {
+    color: #7a5b3e;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.timeline-title {
     font-size: 20px;
-  }
+    font-weight: 700;
+    margin: 0 0 10px;
+    color: #4a3b2e;
 }
 
-@media (min-width: 1025px) {
-  .card-outer {
-    max-width: 70vw;
-  }
-  body {
-    padding: 40px 0;
-  }
+/* Invitation styles */
+.invitation {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
 }
-.history-section {
-  width: 80%;
-  margin: 20px 50px 20px auto;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 15px;
-  padding: 25px;
-  border: 2px solid #d6002f;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-@media (max-width: 480px) {
-  .history-section {
+.invitation h2 {
+    color: #4a3b2e;
+    margin-bottom: 20px;
+    font-size: 28px;
+    font-weight: 800;
+}
+.invitation p {
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+.invitation-signature {
+    margin-top: 30px;
+    font-style: italic;
+}
+
+body {
+    margin: 0;
+    background-color: #f8f6f2;
+    font-family: 'Playfair Display', serif;
+    color: #4a3b2e;
+    font-weight: 600;
+}
+header {
+    background-color: #4a3b2e;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    letter-spacing: 3px;
+}
+.section {
+    text-align: center;
+    padding: 40px 20px;
+}
+.quote {
+    font-family: 'Great Vibes', cursive;
+    font-size: 22px;
+    color: #7a5b3e;
+    margin-bottom: 30px;
+}
+.couple {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+.couple img {
     width: 100%;
-    margin: 20px 0;
-  }
+    max-width: 220px;
+    height: auto;
+    border-radius: 5px;
+    display: block;
+    margin: 0 auto;
 }
-@media (max-width: 480px) {
-  .map-section iframe {
-    height: 250px;
-  }
+.couple-name {
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 10px;
 }
-@media (min-width: 769px) and (max-width: 1024px) {
-  .map-section iframe {
-    height: 280px;
-  }
+.parents {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 50px;
+    font-size: 16px;
 }
-  color: #d6002f;
-  margin-bottom: 20px;
-  font-size: 20px;
+.parents div {
+    text-align: center;
 }
-.history-controls {
-  margin-bottom: 20px;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
+.section-title {
+    background-color: #4a3b2e;
+    color: white;
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    font-size: 22px;
+    font-weight: 800;
 }
-.history-list {
-  max-height: 200px;
-  overflow-y: auto;
-  text-align: left;
-  width: 100%;
-  box-sizing: border-box;
+.event {
+    margin: 30px 0;
 }
-.history-item {
-  background: rgba(214, 0, 47, 0.1);
-  border: 1px solid #d6002f;
-  border-radius: 8px;
-  padding: 10px;
-  margin-bottom: 8px;
-  display: flex;
-  justify-content: space-between;
+.event p {
+    margin: 5px 0;
+}
+.location {
+    background: #fff;
+    border: 1px solid #d2c5b8;
+    display: inline-block;
+    padding: 15px 25px;
+    border-radius: 10px;
+}
+.btn {
+    display: inline-block;
+    background-color: #4a3b2e;
+    color: white;
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+    font-weight: 700;
+}
+.btn:hover {
+    background-color: #7a5b3e;
+}
+/* Footer note */
+.footer-note {
+    text-align: center;
+    font-size: 14px;
+    color: #4a3b2e;
+    opacity: 0.9;
+}
+.footer-note { margin-top: 10px; }
+
+/* Music button */
+.music-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10000;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: #4a3b2e;
+    color: #fff;
+    font-size: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    cursor: pointer;
+}
+.music-btn:hover { background: #7a5b3e; }
+
+/* Telegram floating chat button */
+.telegram-chat-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 80px; /* nằm trên nút nhạc */
+  z-index: 10000;
+  display: inline-flex;
   align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 9999px;
+  background: #2AABEE;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
 }
-.history-name {
-  font-weight: bold;
-  color: #d6002f;
-  font-size: 14px;
+.telegram-chat-btn:hover { filter: brightness(0.95); }
+.telegram-chat-btn span { line-height: 1; }
+.telegram-chat-btn svg { display: block; }
+/* Gallery styles */
+.gallery {
+    max-width: 1000px;
+    margin: 20px auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 0 20px;
+    box-sizing: border-box;
 }
-.history-time {
-  color: #666;
-  font-size: 12px;
+.gallery img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
-.map-section {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  margin: 20px 0;
+/* Lightbox */
+.lightbox {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+.lightbox.open {
+    display: flex;
+}
+.lightbox-content {
+    position: relative;
+    max-width: 95vw;
+    max-height: 95vh;
+}
+.lightbox-img {
+    max-width: 95vw;
+    max-height: 85vh;
+    transform: scale(1);
+    transition: transform 0.2s ease;
+    display: block;
+}
+.lightbox-controls {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+.lb-btn {
+    background: rgba(255,255,255,0.92);
+    border: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+.lb-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+/* Timeline horizontal layout (Kiểu 1) */
+.timeline {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 0 20px;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+.timeline:before {
+    display: none;
+}
+.timeline-item {
+    flex: 0 0 320px;
+    width: auto;
+    left: auto;
+    text-align: left;
+    padding: 0;
+}
+.timeline-item:nth-child(odd),
+.timeline-item:nth-child(even) {
+    left: auto;
+    text-align: left;
+    padding: 0;
+}
+/* Timeline grid layout (Kiểu 2) overrides */
+.timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    overflow-x: visible;
+    padding: 0 20px;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+.timeline:before { display: none; }
+.timeline-item {
+    flex: initial;
+    width: auto;
+    left: auto;
+    text-align: left;
+    padding: 0;
+}
+.timeline-item:nth-child(odd),
+.timeline-item:nth-child(even) {
+    left: auto;
+    text-align: left;
+    padding: 0;
+}
+/* Timeline alternating layout (so le trái-phải) overrides */
+.timeline {
+    display: block;
+    position: relative;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+    overflow-x: visible;
+}
+.timeline:before {
+    display: block;
+    content: '';
+    position: absolute;
+    width: 2px;
+    background-color: #d2c5b8;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -1px;
+}
+.timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    width: 50%;
+    box-sizing: border-box;
+    margin: 0;
+}
+.timeline-item:nth-child(odd) {
+    left: 0;
+    text-align: right;
+    padding-right: 60px;
+}
+/* Timeline grid layout (Kiểu 2) */
+.timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    overflow-x: visible;
+    padding: 0 20px;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+.timeline:before { display: none; }
+.timeline-item {
+    width: auto;
+    left: auto;
+    text-align: left;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    position: relative;
+}
+.timeline-item:nth-child(odd),
+.timeline-item:nth-child(even) {
+    left: auto;
+    text-align: left;
+    padding: 0;
+}
+.timeline-item.reveal {
+    opacity: 0;
+    transition: transform 1.5s ease, opacity 1.5s ease;
+}
+.timeline-item.from-left {
+    transform: translateX(-40px);
+}
+.timeline-item.from-right {
+    transform: translateX(40px);
+}
+.timeline-item.in-view {
+    opacity: 1;
+    transform: translateX(0);
+}
+/* Generic reveal animations for other sections */
+.reveal {
+    opacity: 0;
+    transition: transform 1.5s ease, opacity 1.5s ease;
+}
+.from-left { transform: translateX(-40px); }
+.from-right { transform: translateX(40px); }
+.from-bottom { transform: translateY(40px); }
+.in-view { opacity: 1; transform: translate(0, 0); }
+
+/* Couple inline photos (two columns) */
+.couple-inline {
+    max-width: 1000px;
+    margin: 20px auto 0;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+.couple-inline .person {
+    text-align: center;
+}
+.couple-inline .person img {
+    width: 100%;
+    max-width: 460px;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.couple-inline .name {
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: 700;
+}
+@media (max-width: 640px) {
+  .couple-inline { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .couple-inline .name { font-size: 18px; }
 }
 
-.map-section iframe {
-  width: 90%;
-  max-width: 600px;
-  height: 300px;
-  border: none;
-  border-radius: 10px;
-}
 </style>
 </head>
 <body>
-<div class="name-input-section">
-  <div class="input-container">
-    <h3>🎊 Thiệp Mời Cưới Cá Nhân Hóa 🎊</h3>
-    <p>Nhập tên của bạn để tạo thiệp mời cá nhân hóa:</p>
-    <input type="text" id="guestName" placeholder="Nhập tên của bạn..." maxlength="50">
-    
-    
-    <button onclick="createPersonalizedCard()">Tạo Thiệp Mời</button>
-  </div>
-</div>
-<div class="card-outer" id="cardSection" style="display: none;">
-  <div class="contact-info-header-cover">
-    HOÀNG ĐÔNG<br>
-    SĐT: 0333432908
-  </div>
-  <div class="card" id="weddingCard">
-    <div class="cover" id="coverSection">
-      <div class="cover-content">
-        <div class="cover-title">💕 Thiệp Mời Cưới 💕</div>
-        <div class="date">24 - 11 - 2025</div>
-        <div class="names">VĂN ĐÔNG & HÀ THU</div>
-        <div class="invite-to">Trân trọng kính mời:<br><span id="guestNameDisplay">...................................</span></div>
-        <button class="btn-open" onclick="openCard()">💌 Bấm vào đây để mở thiệp</button>
-        <!-- CÁCH 1: Nếu ảnh cùng thư mục với file HTML, đặt tên ảnh là 'couple.jpg' -->
-        <img src="couple.jpg.JPG" alt="Cô dâu chú rể" class="cover-photo" onerror="this.src='https://via.placeholder.com/300x400/d6002f/ffffff?text=Co+Dau+Chu+Re'">
-        <!-- CÁCH 2: Hoặc upload ảnh lên imgur.com rồi thay link vào đây -->
-        <!-- <img src="https://i.imgur.com/YOUR_IMAGE_ID.jpg" alt="Cô dâu chú rể" class="cover-photo"> -->
-      </div>
+
+<header>
+  <h1>WE GET MARRIED</h1>
+</header>
+
+<section class="section">
+  <div class="quote">“Vợ chồng nghĩa nặng tình sâu<br>Thương nhau đến lúc bạc đầu còn thương.”</div>
+
+  <div class="couple">
+    <div>
+      <img src="images/z7133794360965_1028168c1f5394907d24dcb48a496e84.jpg" alt="Chú rể">
+      <div class="couple-name">Chú Rể<br><b>Văn Đông</b></div>
     </div>
-    <div class="inside" id="insideSection">
-      <div class="contact-info-header">
-        HOÀNG ĐÔNG<br>
-        SĐT: 0333432908
-      </div>
-      <div class="inside-content">
-        <div style="background: #d6002f; height: 8px; width: calc(100% + 170px); margin: 40px -85px 20px -85px; border-radius: 4px;"></div>
-        <h2>🌸 Lễ Thành Hôn 🌸</h2>
-        <div style="margin-bottom:12px;">
-          Ông bà <b>bùi văn đích</b> & <b>bạch thị hoà</b><br>
-          Bà <b>bùi thị nghĩa</b>
-        </div>
-        <div>lễ thành hôn của con chúng tôi:</div>
-        <div class="highlight">VĂN ĐÔNG & HÀ THU</div>
-        <div>Hôn lễ được cử hành tại tư gia đình chúng tôi<br><b>>16h00, ngày 24/11/2025</b></div>
-        <hr class="divider">
-        <h2>🎉 Tiệc Cưới 🎉</h2>
-        <div>Trân trọng kính mời đến dự buổi tiệc chung vui cùng gia đình chúng tôi tại:</div>
-        <div class="highlight">Xóm Chỉ Ngoài<br>Xã Nật Sơn,Tỉnh Phú Thọ</div>
-        <div>Vào lúc: <b>16h00, Thứ Sáu 24/11/2025</b></div>
-        <div>Đón khách: 16h00 • Khai tiệc: 16h30</div>
-        <div style="margin-top: 8px; font-size: 14px; color: #666;">Địa chỉ nhà gái: Xóm Bờ Nè, Xã Nật Sơn, Tỉnh Phú Thọ</div>
-        <hr class="divider">
-        <h2>🗺️ Bản Đồ Đường Đi 🗺️</h2>
-        <div style="margin-bottom:15px; font-size:14px; text-align:center;">Nhấn vào bản đồ để mở Google Maps và xem đường đi: nhà chú rể <b>Văn Đông </b></div>
-        <div class="map-section">
-          <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.5!2d105.5433174!3d20.7619969!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDQ1JzQzLjIiTiAxMDXCsDMyJzM1LjkiRQ!5e0!3m2!1svi!2s!4v1234567890"
-            width="100%" 
-            height="100%" 
-            style="border:0; display: block; margin: 0 auto;" 
-            allowfullscreen="" 
-            loading="lazy" 
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
-        </div>
-        <div style="font-size:13px; color:#666; text-align:center; margin-bottom:10px;">
-          📍 <b>Địa chỉ:</b> Xóm Chỉ Ngoài, Xã Nật Sơn, Tỉnh Phú Thọ
-        </div>
-        <div style="text-align:center; margin-top:10px;">
-          <a href="https://www.google.com/maps/search/?api=1&query=20.7619969,105.5433174" target="_blank" style="display:inline-block; padding:10px 20px; background:#b21c5c; color:white; text-decoration:none; border-radius:20px; font-size:14px; box-shadow: 0 4px 12px rgba(178,28,92,0.3);">
-            🧭 Mở trong Google Maps
-          </a>
-        </div>
-        <hr class="divider">
-        <h2>🎁 Chuyển khoản mừng cưới 🎁</h2>
-        <div style="margin-bottom:10px; font-size:14px; text-align:center;">Quét mã QR bên dưới để chuyển khoản nhanh:</div>
-        <img src="https://img.vietqr.io/image/VCB-1048034865-compact.png" alt="QR chuyển khoản" style="width: 65%; height: auto; margin: 15px auto 10px auto; display: block; border-radius: 12px; border: 2px solid #d6002f; box-shadow: 0 4px 12px rgba(130,38,89,0.2);">
-        <div style="text-align: center; font-size: 13px; color: #666; margin-bottom: 15px; font-style: italic;">📱 Chụp ảnh để quét mã QR</div>
-        <div class="bank-info">
-          <b>Ngân hàng:</b> Vietcombank<br>
-          <b>Số tài khoản:</b> 1048034865<br>
-          <b>Chủ tài khoản:</b> BUI VAN DONG
-        </div>
-        <div class="facebook-info">
-          📘 <b>Facebook:</b> hoàng đông
-        </div>
-        <div style="position: relative; margin-top: 15px;">
-          <div style="position: absolute; left: 0; bottom: 0; font-size: 30px; opacity: 0.7; color: #d6002f;">🐉</div>
-          <div style="position: absolute; right: 0; bottom: 0; font-size: 30px; opacity: 0.7; color: #d6002f;">🦅</div>
-          <div style="height: 40px;"></div>
-        </div>
-        <!-- History Section -->
-        <div class="history-section">
-          <h3>📋 Lịch Sử Nhập Tên</h3>
-          <div class="history-controls">
-            <button onclick="refreshHistory()" style="background: #28a745; color: white; border: none; padding: 10px 15px; border-radius: 8px; margin-right: 10px;">🔄 Làm Mới</button>
-            <button onclick="clearHistory()" style="background: #dc3545; color: white; border: none; padding: 10px 15px; border-radius: 8px;">🗑️ Xóa Tất Cả</button>
-          </div>
-          <div class="history-list" id="historyList">
-            <!-- Lịch sử sẽ được hiển thị ở đây -->
-          </div>
-        </div>
-      </div>
+    <div>
+      <img src="images/z7133794492327_0c5ff35ba0e62ed46291e1535fb2407f.jpg" alt="Cô dâu">
+      <div class="couple-name">Cô Dâu<br><b>Hà Thu</b></div>
     </div>
   </div>
-</div>
-<script>
-function createPersonalizedCard() {
-  const guestName = document.getElementById("guestName").value.trim();
-  
-  if (guestName === "") {
-    alert("Vui lòng nhập tên của bạn!");
-    return;
-  }
-  
-  // Ghi nhận thông tin người dùng để hiển thị trong lịch sử
-  recordUserVisit(guestName);
-  
-  // Hiển thị tên trên thiệp
-  document.getElementById("guestNameDisplay").textContent = guestName;
-  
-  // Ẩn phần nhập tên và hiển thị thiệp
-  document.querySelector(".name-input-section").style.display = "none";
-  document.getElementById("cardSection").style.display = "flex";
-  
-  // Hiển thị lịch sử sau 2 giây
-  setTimeout(() => {
-    refreshHistory();
-  }, 2000);
-}
 
-// Function to test user recording
-function testRecordUser() {
-  const testName = "Test User " + new Date().getTime();
-  recordUserVisit(testName);
-  alert("✅ Đã ghi nhận lượt truy cập test!\n\nLịch sử sẽ hiển thị sau 2 giây.");
-}
-
-// Function to toggle history display
-function toggleHistory() {
-  const historySection = document.getElementById('historySection');
-  const isVisible = historySection.style.display !== 'none';
-  
-  if (isVisible) {
-    historySection.style.display = 'none';
-  } else {
-    historySection.style.display = 'block';
-    refreshHistory();
-  }
-}
-
-// Function to refresh history display
-function refreshHistory() {
-  const visitors = JSON.parse(localStorage.getItem('websiteVisitors') || '[]');
-  const historyList = document.getElementById('historyList');
-  
-  if (visitors.length === 0) {
-    historyList.innerHTML = '<div class="history-empty">Chưa có lịch sử nhập tên nào.</div>';
-    return;
-  }
-  
-  // Get last 10 visitors and sort by timestamp desc
-  const recentVisitors = visitors
-    .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
-    .slice(0, 10);
-  
-  historyList.innerHTML = '';
-  
-  recentVisitors.forEach((visitor, index) => {
-    const historyItem = document.createElement('div');
-    historyItem.className = 'history-item';
-    
-    const date = new Date(visitor.timestamp);
-    const timeStr = date.toLocaleString('vi-VN');
-    
-    historyItem.innerHTML = `
-      <div class="history-name">${visitor.name}</div>
-      <div class="history-time">${timeStr}</div>
-    `;
-    
-    historyList.appendChild(historyItem);
-  });
-}
-
-// Function to clear history
-function clearHistory() {
-  if (confirm('Bạn có chắc chắn muốn xóa tất cả lịch sử?')) {
-    localStorage.removeItem('websiteVisitors');
-    refreshHistory();
-    alert('Đã xóa lịch sử!');
-  }
-}
-
-// Function to record user visit for admin tracking
-function recordUserVisit(userName) {
-  const visitData = {
-    name: userName,
-    timestamp: new Date().toISOString(),
-    ip: 'Unknown',
-    browser: navigator.userAgent.split(')')[0] + ')'
-  };
-
-  // Save to localStorage
-  let visitors = JSON.parse(localStorage.getItem('websiteVisitors') || '[]');
-  visitors.push(visitData);
-  localStorage.setItem('websiteVisitors', JSON.stringify(visitors));
-
-  console.log('Visitor recorded:', userName);
-}
-
-function openCard() {
-  const coverSection = document.getElementById("coverSection");
-  const insideSection = document.getElementById("insideSection");
-  
-  coverSection.classList.add("hide");
-  insideSection.classList.add("show");
-}
-
-// Cho phép nhấn Enter để tạo thiệp
-document.addEventListener("DOMContentLoaded", function() {
-  document.getElementById("guestName").addEventListener("keypress", function(e) {
-    if (e.key === "Enter") {
-      createPersonalizedCard();
+  <div class="parents">
+    <div>
+      <b>Nhà TTrai</b><br>
+      Ông: Bùi Văn Đích<br>
+      Bà: Bạch Thị Hòa
+    </div>
+    <div>
+      <b>Nhà Gái</b><br>
+      Bà: Bùi Thị Nghĩa<br>
+    </div>
+  </div>
+</section>
+  <style>
+    .map-container {
+      position: relative;
+      margin: 20px auto;
+      max-width: 800px;
     }
+    .map-actions {
+      text-align: center;
+      margin-top: 15px;
+    }
+    .map-button {
+      display: inline-block;
+      background-color: #4a3b2e;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: 2px solid #4a3b2e;
+    }
+    .map-button:hover {
+      background-color: white;
+      color: #4a3b2e;
+    }
+  </style>
+</section>
+
+<section class="section">
+  <h2 class="section-title">THIỆP MỜI</h2>
+  <div class="event">
+    <h3>TIỆC CƯỚI NHÀ TRAI</h3>
+    <p>⏰ 16h30 - Thứ Hai, 24/11/2025</p>
+    <p>(Tức ngày 05 tháng 10 năm Ất Tỵ)</p>
+  </div>
+
+  <div class="event">
+    <h3>LỄ THÀNH HÔN</h3>
+    <p>⏰ 14h00 - Thứ Hai, 24/11/2025</p>
+    <p>(Tức ngày 05 tháng 10 năm Ất Tỵ)</p>
+  </div>
+<section class="section" id="map-section">
+  <h2 class="section-title">BẢN ĐỒ CHỈ ĐƯỜNG</h2>
+  <div class="map-container">
+    <iframe 
+      width="100%" 
+      height="450" 
+      style="border:0; border-radius: 8px;" 
+      loading="lazy" 
+      allowfullscreen 
+      referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7449.678449360253!2d105.5408352!3d20.761886!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDQ1JzQyLjgiTiAxMDXCsDMyJzM2LjMiRQ!5e0!3m2!1svi!2s!4v1620000000000!5m2!1svi!2s">
+    </iframe>
+    <div class="map-actions">
+      <a href="https://www.google.com/maps/dir//20.761886,105.543410/@20.761886,105.54341,17z?entry=ttu" target="_blank" class="map-button">
+        🚗 Mở bản đồ để chỉ đường
+      </a>
+    </div>
+  </div>
+  <div class="location">
+    <section></section>
+  </div>
+ <!-- Countdown Section -->
+  <section class="section">
+    <div class="countdown">
+      <div class="countdown-title">ĐẾM NGƯỢC ĐẾN NGÀY VUI</div>
+      <div class="countdown-timer">
+        <div class="countdown-item">
+          <span class="countdown-number" id="days">00</span>
+          <span class="countdown-label">Ngày</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="hours">00</span>
+          <span class="countdown-label">Giờ</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="minutes">00</span>
+          <span class="countdown-label">Phút</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="seconds">00</span>
+          <span class="countdown-label">Giây</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wheel of Fortune Section -->
+  <section class="section" id="wheel-section">
+    <h2 class="section-title">VÒNG QUAY MAY MẮN</h2>
+    <div class="wheel-container">
+      <div class="wheel-wrapper">
+        <div class="wheel" id="wheel">
+          <div class="wheel-center"></div>
+          <div class="wheel-item" style="--i:0; --clr:#ff6b6b;"></div>
+          <div class="wheel-item" style="--i:1; --clr:#4ecdc4;"></div>
+          <div class="wheel-item" style="--i:2; --clr:#45b7d1;"></div>
+          <div class="wheel-item" style="--i:3; --clr:#96ceb4;"></div>
+          <div class="wheel-item" style="--i:4; --clr:#ffeead;"></div>
+          <div class="wheel-item" style="--i:5; --clr:#ffcc5c;"></div>
+          <div class="wheel-item split-color" style="--i:6; --clr1:#ff6f69; --clr2:#9b59b6;"></div>
+        </div>
+        <div class="color-indicator"></div>
+        <div class="wheel-arrow"></div>
+      </div>
+      
+      <div class="wheel-controls">
+        <div class="name-input">
+          <input type="text" id="playerName" placeholder="Nhập tên của bạn" required>
+        </div>
+        <p class="instruction-text">Vui lòng nhập tên để tham gia quay thưởng</p>
+        <button id="spinButton" class="spin-button" disabled>QUAY NGAY</button>
+      </div>
+      
+      <div class="prize-legend" aria-label="Màu giải thưởng">
+        <div class="legend-item"><span class="swatch" style="background:#ff6b6b"></span>uống 1 chén rượu</div>
+        <div class="legend-item"><span class="swatch" style="background:#4ecdc4"></span>uống 2 chén rượu</div>
+        <div class="legend-item"><span class="swatch" style="background:#45b7d1"></span>uống 3 chén rượu</div>
+        <div class="legend-item"><span class="swatch" style="background:#96ceb4"></span>uống 5 chén rượu</div>
+        <div class="legend-item"><span class="swatch" style="background:#ffeead"></span>hát 1 bài hát</div>
+        <div class="legend-item"><span class="swatch" style="background:#ffcc5c"></span>tỏ tình 1 bạn đi cùng</div>
+        <div class="legend-item"><span class="swatch" style="background:linear-gradient(45deg,#ff6f69 0%,#ff6f69 50%,#9b59b6 50.1%,#9b59b6 100%)"></span>mời 1 bạn hát song ca</div>
+      </div>
+      
+      <div id="resultModal" class="modal">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h3>Chúc mừng <span id="winnerName"></span>!</h3>
+          <p>Bạn đã nhận được: <span id="prize"></span></p>
+          <button id="closeModal">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section class="section">
+    <h2 class="section-title">HÀNH TRÌNH YÊU THƯƠNG</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-date">25/08/2023</div>
+          <h3 class="timeline-title">Lần đầu gặp mặt</h3>
+          <p>Chúng tôi gặp nhau trong một buổi họp mặt bạn bè và bắt đầu làm quen.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-date">04/09/2023</div>
+          <h3 class="timeline-title">Ngày yêu nhau</h3>
+          <p>Chính thức trở thành một cặp đôi vào ngày 04/09/2023.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-date">20/07/2025</div>
+          <h3 class="timeline-title">Lễ đính hôn</h3>
+          <p>Hai gia đình chính thức gặp mặt và đồng ý cho chúng tôi tiến tới hôn nhân.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-date">24/11/2025</div>
+          <h3 class="timeline-title">Ngày trọng đại</h3>
+          <p>Ngày chúng tôi chính thức về chung một nhà.</p>
+        </div>
+      </div>
+    </div>
+    <div class="gallery">
+      <img src="images/z7133793406114_7ad5b74cb365bae99a2997af4ed018aa.jpg" alt="Ảnh cưới" />
+      <img src="images/z7133793464663_2addd397f096a3ebcad67a75aaf317d6.jpg" alt="Ảnh cưới" />
+      <img src="images/z7133793581036_79c5f0e0951aba31686059f8df1eaf2c.jpg" alt="Ảnh cưới" />
+      <img src="images/z7133793664964_ab5c8af309a4bfee815ce046771458d2.jpg" alt="Ảnh cưới" />
+      <img src="images/z7133793758737_38df98c8a7c1c67906245c1ece848bff.jpg" alt="Ảnh cưới" />
+      <img src="images/z7133793946359_1e725758277d732e710654b3a04c45c2.jpg" alt="Ảnh cưới" />
+      <img src="images/z7133794099517_a9342ac064340bf6e4afa7a854527e6d.jpg" alt="Ảnh cưới" />
+      <img src="images/z7133794208282_e1a6bc5ca75c03c7d815db263901b6cf.jpg" alt="Ảnh cưới" />
+      <img src="images/z7133801548978_cd5e4ef3257ad85b6599e55ea304c1e5.jpg" alt="Ảnh cưới" />
+      <img src="images/z7133801650064_5c596063a1083651afcfa874a84ad7a2.jpg" alt="Ảnh cưới" />
+    </div>
+  </section>
+
+  <!-- Transfer Section -->
+  <section class="section" id="transfer-section">
+    <style>
+      .divider { height: 2px; border: 0; background: linear-gradient(90deg,#d2c5b8,transparent); margin: 16px auto; max-width: 520px; }
+      .bank-info { max-width: 520px; margin: 0 auto 8px auto; text-align: center; line-height: 1.8; background: #fff; border: 1px solid #d2c5b8; border-radius: 10px; padding: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); animation: fadeUp .7s ease both; }
+      #transfer-section { padding-bottom: 8px; }
+      .qr-img { width: 65%; height: auto; margin: 15px auto 10px auto; display: block; border-radius: 12px; border: 2px solid #d6002f; box-shadow: 0 4px 12px rgba(130,38,89,0.2); transition: transform .25s ease, box-shadow .25s ease; }
+      .qr-img:hover { transform: scale(1.03); box-shadow: 0 8px 18px rgba(130,38,89,0.28); }
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+    <hr class="divider">
+    <hr class="divider">
+    <h2>🎁 Chuyển khoản mừng cưới 🎁</h2>
+    <div style="margin-bottom:10px; font-size:14px; text-align:center;">Quét mã QR bên dưới để chuyển khoản nhanh:</div>
+    <img src="https://img.vietqr.io/image/VCB-1048034865-compact.png" alt="QR chuyển khoản" class="qr-img">
+    <div style="text-align: center; font-size: 13px; color: #666; margin-bottom: 15px; font-style: italic;">📱 Chụp ảnh để quét mã QR</div>
+    <div class="bank-info">
+      <b>Ngân hàng:</b> Vietcombank<br>
+      <b>Số tài khoản:</b> 1048034865<br>
+      <b>Chủ tài khoản:</b> BUI VAN DONG
+    </div>
+    <hr class="divider">
+  </section>
+
+  <!-- Invitation Section -->
+  <section class="section invitation-near">
+    <div class="invitation">
+      <h2>LỜI MỜI</h2>
+      <p>Kính mời Anh/Chị và gia đình đến dự bữa tiệc mừng hạnh phúc của chúng tôi.</p>
+      <p>Chúng tôi rất hân hạnh được đón tiếp Anh/Chị trong ngày trọng đại này.</p>
+      <p>Mong được gặp Anh/Chị vào lúc 16h30 ngày 24/11/2025 (05/10 Ất Tỵ)</p>
+      <div class="invitation-signature">
+        <p>Trân trọng,</p>
+        <p>Văn Đông & Hà Thu</p>
+      </div>
+    </div>
+    <div class="footer-note">Thiệp mời online Hoàng Đông · FB/Zalo: 0333432908</div>
+  </section>
+
+  <!-- Lightbox for gallery images -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <button class="lb-btn lb-close" id="lbClose">✕</button>
+      <img class="lightbox-img" id="lbImg" src="" alt="Ảnh cưới phóng to">
+      <div class="lightbox-controls">
+        <button class="lb-btn" id="lbZoomIn">+</button>
+        <button class="lb-btn" id="lbZoomOut">−</button>
+        <button class="lb-btn" id="lbReset">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Countdown Timer
+    function updateCountdown() {
+      const weddingDate = new Date('November 24, 2025 16:30:00').getTime();
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = days.toString().padStart(2, '0');
+      document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+      document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+      document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+    }
+
+    // Update countdown every second
+    setInterval(updateCountdown, 1000);
+    updateCountdown(); // Initial call
+
+    // Lightbox logic
+    (function() {
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbClose = document.getElementById('lbClose');
+      const lbZoomIn = document.getElementById('lbZoomIn');
+      const lbZoomOut = document.getElementById('lbZoomOut');
+      const lbReset = document.getElementById('lbReset');
+      let scale = 1;
+
+      function openLightbox(src) {
+        lbImg.src = src;
+        scale = 1;
+        lbImg.style.transform = 'scale(1)';
+        lightbox.classList.add('open');
+      }
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+      }
+
+      document.querySelectorAll('.gallery img').forEach(function(img) {
+        img.style.cursor = 'zoom-in';
+        img.addEventListener('click', function() { openLightbox(img.src); });
+      });
+
+      lbClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function(e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      lbZoomIn.addEventListener('click', function() {
+        scale = Math.min(scale * 1.2, 5);
+        lbImg.style.transform = 'scale(' + scale + ')';
+      });
+      lbZoomOut.addEventListener('click', function() {
+        scale = Math.max(scale / 1.2, 0.5);
+        lbImg.style.transform = 'scale(' + scale + ')';
+      });
+      lbReset.addEventListener('click', function() {
+        scale = 1;
+        lbImg.style.transform = 'scale(1)';
+      });
+
+      // Optional: wheel to zoom when lightbox open
+      lbImg.addEventListener('wheel', function(e) {
+        e.preventDefault();
+        const delta = Math.sign(e.deltaY);
+        if (delta < 0) {
+          scale = Math.min(scale * 1.1, 5);
+        } else {
+          scale = Math.max(scale / 1.1, 0.5);
+        }
+        lbImg.style.transform = 'scale(' + scale + ')';
+      }, { passive: false });
+    })();
+
+    // Generic reveal for other sections
+    (function() {
+      function setupReveal(selector, mode = 'alternate') {
+        const nodes = document.querySelectorAll(selector);
+        if (!nodes.length) return;
+        nodes.forEach((el, idx) => {
+          el.classList.add('reveal');
+          if (mode === 'alternate') {
+            el.classList.add(idx % 2 === 0 ? 'from-left' : 'from-right');
+          } else if (mode === 'left') {
+            el.classList.add('from-left');
+          } else if (mode === 'right') {
+            el.classList.add('from-right');
+          } else if (mode === 'bottom') {
+            el.classList.add('from-bottom');
+          }
+        });
+
+        const obs = new IntersectionObserver((entries, o) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              o.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+
+        nodes.forEach(el => obs.observe(el));
+      }
+
+      // Apply to various sections
+      setupReveal('.section-title', 'bottom');
+      setupReveal('.couple > div', 'alternate');
+      setupReveal('.parents > div', 'alternate');
+      setupReveal('.event', 'bottom');
+      setupReveal('.location', 'bottom');
+      setupReveal('.gallery img', 'alternate');
+      setupReveal('.invitation', 'bottom');
+    })();
+
+    // Timeline reveal animations
+    (function() {
+      const items = document.querySelectorAll('.timeline .timeline-item');
+      if (!items.length) return;
+
+      items.forEach((el, idx) => {
+        el.classList.add('reveal', idx % 2 === 0 ? 'from-left' : 'from-right');
+      });
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+
+      items.forEach(el => observer.observe(el));
+    })();
+    // Background music player (init after DOM ready)
+    document.addEventListener('DOMContentLoaded', function() {
+      const audio = document.getElementById('bgMusic');
+      const btn = document.getElementById('musicToggle');
+      if (!audio || !btn) return;
+
+      function setPlayingUI(isPlaying) {
+        btn.textContent = isPlaying ? '⏸' : '▶';
+        btn.setAttribute('aria-label', isPlaying ? 'Tạm dừng nhạc' : 'Phát nhạc');
+      }
+
+      // Prefer autoplay muted (commonly allowed), then unmute on first gesture
+      let awaitingUnmute = false;
+      audio.muted = true;
+      audio.volume = 1.0;
+      audio.play().then(() => {
+        setPlayingUI(true);
+        awaitingUnmute = true;
+      }).catch(() => {
+        setPlayingUI(false);
+        // Play on first user interaction if autoplay blocked
+        const tryPlay = () => {
+          audio.play().then(() => {
+            setPlayingUI(true);
+            awaitingUnmute = true;
+            window.removeEventListener('click', tryPlay);
+            window.removeEventListener('touchstart', tryPlay);
+            window.removeEventListener('keydown', tryPlay);
+            window.removeEventListener('scroll', tryPlay);
+            window.removeEventListener('wheel', tryPlay);
+          }).catch(() => {});
+        };
+        window.addEventListener('click', tryPlay);
+        window.addEventListener('touchstart', tryPlay);
+        window.addEventListener('keydown', tryPlay);
+        window.addEventListener('scroll', tryPlay, { passive: true });
+        window.addEventListener('wheel', tryPlay, { passive: true });
+      });
+
+      const unmuteOnFirstGesture = () => {
+        if (awaitingUnmute && audio.muted) {
+          audio.muted = false;
+          awaitingUnmute = false;
+        }
+      };
+      window.addEventListener('click', unmuteOnFirstGesture);
+      window.addEventListener('touchstart', unmuteOnFirstGesture);
+      window.addEventListener('keydown', unmuteOnFirstGesture);
+      window.addEventListener('scroll', unmuteOnFirstGesture, { passive: true });
+      window.addEventListener('wheel', unmuteOnFirstGesture, { passive: true });
+
+      btn.addEventListener('click', () => {
+        if (audio.paused) {
+          audio.play().then(() => {
+            audio.muted = false;
+            awaitingUnmute = false;
+            setPlayingUI(true);
+          });
+        } else {
+          audio.pause();
+          setPlayingUI(false);
+        }
+      });
+    });
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Wheel of Fortune
+    const wheel = document.querySelector('.wheel');
+    const spinButton = document.getElementById('spinButton');
+    const playerNameInput = document.getElementById('playerName');
+    const nameHint = document.querySelector('.instruction-text');
+    const modal = document.getElementById('resultModal');
+    const closeModal = document.querySelector('.close');
+    const closeModalBtn = document.getElementById('closeModal');
+    const winnerNameSpan = document.getElementById('winnerName');
+    const prizeSpan = document.getElementById('prize');
+    const colorIndicator = document.querySelector('.color-indicator');
+    
+    // Danh sách giải thưởng tương ứng 7 ô (theo yêu cầu)
+    const prizes = [
+      'uống 1 chén rượu',
+      'uống 2 chén rượu',
+      'uống 3 chén rượu',
+      'uống 5 chén rượu',
+      'hát 1 bài hát',
+      'tỏ tình 1 bạn đi cùng',
+      'mời 1 bạn hát song ca'
+    ];
+
+    const SEGMENT_COUNT = 7;
+    const SEGMENT_ANGLE = 360 / SEGMENT_COUNT;
+
+    // Màu tương ứng với từng ô (thứ tự như HTML)
+    const segmentColors = [
+      '#ff6b6b',
+      '#4ecdc4',
+      '#45b7d1',
+      '#96ceb4',
+      '#ffeead',
+      '#ffcc5c',
+      'linear-gradient(45deg,#ff6f69 0%,#ff6f69 50%,#9b59b6 50.1%,#9b59b6 100%)'
+    ];
+
+    // Cấu hình Telegram (thay thế bằng thông tin thật của bạn)
+    const TELEGRAM_BOT_TOKEN = '8368341088:AAHpJ1BhRLpI5dHy-8DSjkHLSYAXwKvHD94';
+    const TELEGRAM_CHAT_ID = '5247744842';
+
+    async function sendTelegramMessage(text) {
+      if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+        console.warn('Thiếu TELEGRAM_BOT_TOKEN hoặc TELEGRAM_CHAT_ID');
+        return;
+      }
+      try {
+        await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text })
+        });
+      } catch (err) {
+        console.error('Gửi Telegram lỗi:', err);
+      }
+    }
+
+    // Trọng số chọn ô (ưu tiên mục 0: 'uống 1 chén rượu')
+    const weights = [2, 1, 1, 1, 1, 1, 1];
+    const weightSum = weights.reduce((a, b) => a + b, 0);
+    function pickWeightedIndex() {
+      let r = Math.random() * weightSum;
+      for (let i = 0; i < weights.length; i++) {
+        if (r < weights[i]) return i;
+        r -= weights[i];
+      }
+      return weights.length - 1;
+    }
+    
+    let isSpinning = false;
+    
+    // Enable/disable spin button based on name input
+    playerNameInput.addEventListener('input', function() {
+      const name = this.value.trim();
+      const isValid = name.length >= 2;
+      
+      spinButton.disabled = !isValid;
+
+      if (nameHint) {
+        if (name.length > 0 && !isValid) {
+          nameHint.textContent = 'Tên phải có ít nhất 2 ký tự';
+          nameHint.style.color = '#ff4d4d';
+        } else if (isValid) {
+          nameHint.textContent = 'Bạn đã có thể quay thưởng!';
+          nameHint.style.color = '#4CAF50';
+        } else {
+          nameHint.textContent = 'Vui lòng nhập tên để tham gia quay thưởng';
+          nameHint.style.color = '#666';
+        }
+      }
+    });
+    
+    // Handle spin button click
+    spinButton.addEventListener('click', function() {
+      if (isSpinning) return;
+      
+      const name = playerNameInput.value.trim();
+      if (name.length < 2) {
+        if (nameHint) {
+          nameHint.textContent = 'Vui lòng nhập tên hợp lệ';
+          nameHint.style.color = '#ff4d4d';
+        }
+        playerNameInput.focus();
+        return;
+      }
+      
+      // Disable input and button during spin
+      playerNameInput.disabled = true;
+      spinButton.disabled = true;
+      isSpinning = true;
+      
+      // Chọn ô theo tỉ lệ trọng số, rồi tính góc quay để dừng đúng ô đó
+      const targetSegment = pickWeightedIndex();
+      const jitter = (Math.random() * 0.6 + 0.2) * SEGMENT_ANGLE; // vào gần giữa ô
+      const endOffset = targetSegment * SEGMENT_ANGLE + jitter;   // góc cần hiển thị tại 12h
+      const targetMod = (360 - endOffset + 360) % 360;            // góc còn lại để xoay
+      const fullTurns = 5 + Math.floor(Math.random() * 6);        // 5..10 vòng
+      const spinDegrees = fullTurns * 360 + targetMod;
+      
+      // Áp dụng animation (đồng bộ 3s như CSS)
+      wheel.style.transition = 'transform 3s cubic-bezier(0.2, 0.9, 0.2, 1)';
+      wheel.style.transform = `rotate(${spinDegrees}deg)`;
+      
+      // Hiển thị kết quả sau khi quay xong (đợi ~3.2s)
+      setTimeout(() => {
+        if (colorIndicator) {
+          colorIndicator.style.background = segmentColors[targetSegment];
+        }
+        showResult(targetSegment, name);
+        isSpinning = false;
+        playerNameInput.disabled = false;
+        spinButton.disabled = false;
+      }, 3200);
+    });
+    
+    // Show result modal
+    function showResult(segment, name) {
+      const prizeText = prizes[segment];
+      winnerNameSpan.textContent = name;
+      prizeSpan.textContent = prizeText;
+      modal.style.display = 'flex';
+
+      // Tự động gửi kết quả về Telegram
+      const message = `Vòng quay: ${name} nhận được: ${prizeText}`;
+      sendTelegramMessage(message);
+    }
+    
+    // Close modal
+    function closeModalFunc() {
+      modal.style.display = 'none';
+    }
+    
+    closeModal.addEventListener('click', closeModalFunc);
+    closeModalBtn.addEventListener('click', closeModalFunc);
+    
+    // Close modal when clicking outside
+    window.addEventListener('click', function(event) {
+      if (event.target === modal) {
+        closeModalFunc();
+      }
+    });
+    
+    // Add reveal animation for the wheel section
+    const wheelSection = document.getElementById('wheel-section');
+    const wheelObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    wheelObserver.observe(wheelSection);
+    wheelSection.classList.add('reveal', 'from-bottom');
   });
+
+  </script>
+
+  <!-- Background music elements -->
+  <audio id="bgMusic" src="hoang-dong.mp3" preload="auto" loop playsinline autoplay></audio>
+  <button class="music-btn" id="musicToggle" aria-label="Phát nhạc">▶</button>
+
   
-});
+
+<style>
+  
+  .wheel-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 30px;
+    aspect-ratio: 1/1;
+  }
+  
+  .wheel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    transition: transform 3s cubic-bezier(0.2, 0.9, 0.2, 1);
+    transform: rotate(0deg);
+    background: #f5f5f5;
+  }
+  
+  .wheel-center {
+    position: absolute;
+    width: 20%;
+    height: 20%;
+    background: #fff;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  }
+  
+  .wheel.spinning {
+    transition: transform 3s cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+  
+  .wheel-item {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    left: 0;
+    top: 0;
+    transform-origin: 100% 100%;
+    transform: rotate(calc(45deg * var(--i)));
+    background: var(--clr);
+    overflow: hidden;
+  }
+  
+  .wheel-item::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 200%;
+    height: 200%;
+    background: var(--clr);
+    transform-origin: 0 0;
+    transform: rotate(22.5deg);
+  }
+  
+  .wheel-item:nth-child(odd) {
+    filter: brightness(1.1);
+  }
+  
+  .wheel-text {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 30px;
+    text-align: center;
+    transform-origin: center;
+    transform: rotate(22.5deg);
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+    white-space: nowrap;
+    padding: 0 20px;
+    box-sizing: border-box;
+    pointer-events: none;
+  }
+  
+  .wheel-arrow {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 30px solid #ff4d4d;
+    z-index: 10;
+    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3));
+  }
+
+  /* Vạch chỉ màu tại hướng 12h */
+  .color-indicator {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 8px;
+    border-radius: 4px;
+    background: #ccc;
+    z-index: 11;
+    box-shadow: 0 1px 4px rgba(0,0,0,.25);
+  }
+  
+  .wheel-controls {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  .name-input {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .name-input input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 50px;
+    font-size: 16px;
+    text-align: center;
+    transition: border-color 0.3s;
+  }
+  
+  .name-input input:focus {
+    outline: none;
+    border-color: #4a3b2e;
+  }
+  
+  .name-hint {
+    font-size: 14px;
+    color: #666;
+    margin-top: 8px;
+    min-height: 20px;
+  }
+  
+  .spin-button {
+    background-color: #4a3b2e;
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+  
+  .spin-button:hover {
+    background-color: #3a2e24;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  }
+  
+  .spin-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  
+  /* Modal Styles */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    animation: modalFadeIn 0.3s;
+  }
+  
+  @keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+  }
+  
+  .close:hover {
+    color: #333;
+  }
+  
+  #prize {
+    font-weight: bold;
+    color: #d4a76a;
+    font-size: 20px;
+    margin: 10px 0;
+    display: block;
+  }
+  
+  #closeModal {
+    margin-top: 20px;
+    padding: 8px 25px;
+    background-color: #4a3b2e;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  #closeModal:hover {
+    background-color: #3a2e24;
+  }
+  
+  .prize-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+    margin: 10px auto 0;
+    max-width: 420px;
+    width: 100%;
+    padding: 0 10px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #333;
+    justify-content: flex-start;
+  }
+  .legend-item .swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.08) inset;
+    display: inline-block;
+  }
+
+  @media (max-width: 480px) {
+    .wheel-text {
+      font-size: 11px;
+      bottom: 50%;
+      width: 80px;
+    }
+    
+    .wheel-arrow {
+      top: -15px;
+      border-left-width: 12px;
+      border-right-width: 12px;
+      border-top-width: 24px;
+    }
+    
+    .spin-button {
+      padding: 10px 30px;
+      font-size: 16px;
+    }
+  }
+  
+  .wheel-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 30px;
+    aspect-ratio: 1/1;
+  }
+  
+  .wheel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    transition: transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+    transform: rotate(0deg);
+    background: #f5f5f5;
+  }
+  
+  .wheel-center {
+    position: absolute;
+    width: 20%;
+    height: 20%;
+    background: #fff;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  }
+  
+  .wheel.spinning {
+    transition: transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+  }
+  
+  .wheel-item {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    left: 50%;
+    top: 50%;
+    transform-origin: 0 0;
+    transform: rotate(calc(var(--i) * 51.4286deg)) skewY(-51.4286deg);
+    overflow: visible;
+    background: transparent;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wheel-item::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--clr) 0%, var(--clr) 100%);
+    transform: skewY(45deg);
+    transform-origin: 0 0;
+    z-index: 1;
+    z-index: 1;
+    pointer-events: none;
+  }
+  
+  .split-color {
+    overflow: visible;
+  }
+  .split-color::before {
+    background: linear-gradient(45deg, var(--clr1) 0%, var(--clr1) 50%, var(--clr2) 50.1%, var(--clr2) 100%);
+    transform: skewY(45deg);
+  }
+
+  .wheel-item:nth-child(odd) {
+    filter: brightness(1.1);
+  }
+  
+  .wheel-text {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 30px;
+    text-align: center;
+    transform-origin: center;
+    transform: rotate(22.5deg);
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+    white-space: nowrap;
+    padding: 0 20px;
+    box-sizing: border-box;
+    pointer-events: none;
+  }
+  
+  .wheel-arrow {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 30px solid #ff4d4d;
+    z-index: 10;
+    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3));
+  }
+  
+  .wheel-controls {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  .name-input {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .name-input input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 50px;
+    font-size: 16px;
+    text-align: center;
+    transition: border-color 0.3s;
+  }
+  
+  .name-input input:focus {
+    outline: none;
+    border-color: #4a3b2e;
+  }
+  
+  .name-hint {
+    font-size: 14px;
+    color: #666;
+    margin-top: 8px;
+    min-height: 20px;
+  }
+  
+  .spin-button {
+    background-color: #4a3b2e;
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+  
+  .spin-button:hover {
+    background-color: #3a2e24;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  }
+  
+  .spin-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  
+  /* Modal Styles */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    animation: modalFadeIn 0.3s;
+  }
+  
+  @keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+  }
+  
+  .close:hover {
+    color: #333;
+  }
+  
+  #prize {
+    font-weight: bold;
+    color: #d4a76a;
+    font-size: 20px;
+    margin: 10px 0;
+    display: block;
+  }
+  
+  #closeModal {
+    margin-top: 20px;
+    padding: 8px 25px;
+    background-color: #4a3b2e;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  #closeModal:hover {
+    background-color: #3a2e24;
+  }
+  
+  @media (max-width: 480px) {
+    .wheel-text {
+      font-size: 11px;
+      bottom: 50%;
+      width: 80px;
+    }
+    
+    .wheel-arrow {
+      top: -15px;
+      border-left-width: 12px;
+      border-right-width: 12px;
+      border-top-width: 24px;
+    }
+    
+    .spin-button {
+      padding: 10px 30px;
+      font-size: 16px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Wheel of Fortune
+    const wheel = document.querySelector('.wheel');
+    const spinButton = document.getElementById('spinButton');
+    const playerNameInput = document.getElementById('playerName');
+    const nameHint = document.querySelector('.name-hint'); return;
+    const modal = document.getElementById('resultModal');
+    const closeModal = document.querySelector('.close');
+    const closeModalBtn = document.getElementById('closeModal');
+    const winnerNameSpan = document.getElementById('winnerName');
+    const prizeSpan = document.getElementById('prize');
+    
+    // Prizes corresponding to each wheel segment (8 segments)
+    const prizes = [
+      'uống 1 chén rượu',
+      'uống 2 chén rượu',
+      'uống 3 chén rượu',
+      'uống 5 chén rượu',
+      'hát 1 bài hát',
+      'tỏ tình 1 bạn đi cùng',
+      'mời 1 bạn hát song ca',
+    ];
+    
+    let isSpinning = false;
+    
+    // Enable/disable spin button based on name input
+    playerNameInput.addEventListener('input', function() {
+      const name = this.value.trim();
+      const isValid = name.length >= 2;
+      
+      spinButton.disabled = !isValid;
+      
+      if (name.length > 0 && !isValid) {
+        nameHint.textContent = 'Tên phải có ít nhất 2 ký tự';
+        nameHint.style.color = '#ff4d4d';
+      } else if (isValid) {
+        nameHint.textContent = 'Bạn đã có thể quay thưởng!';
+        nameHint.style.color = '#4CAF50';
+      } else {
+        nameHint.textContent = 'Vui lòng nhập tên để tham gia quay thưởng';
+        nameHint.style.color = '#666';
+      }
+    });
+    
+    // Handle spin button click
+    spinButton.addEventListener('click', function() {
+      if (isSpinning) return;
+      
+      const name = playerNameInput.value.trim();
+      if (name.length < 2) {
+        nameHint.textContent = 'Vui lòng nhập tên hợp lệ';
+        nameHint.style.color = '#ff4d4d';
+        playerNameInput.focus();
+        return;
+      }
+      
+      // Disable input and button during spin
+      playerNameInput.disabled = true;
+      spinButton.disabled = true;
+      isSpinning = true;
+      
+      // Random rotation (5-10 full rotations + random segment)
+      const spinDegrees = 1800 + Math.floor(Math.random() * 1800);
+      const rotation = 360 - (spinDegrees % 360);
+      const segment = Math.floor(rotation / SEGMENT_ANGLE) % 7;
+      
+      // Apply rotation with animation
+      wheel.style.transition = 'transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99)';
+      wheel.style.transform = `rotate(${spinDegrees}deg)`;
+      
+      // Show result after spin
+      setTimeout(() => {
+        showResult(segment, name);
+        isSpinning = false;
+        playerNameInput.disabled = false;
+        spinButton.disabled = false;
+      }, 5500);
+    });
+    
+    // Show result modal
+    function showResult(segment, name) {
+      winnerNameSpan.textContent = name;
+      prizeSpan.textContent = prizes[segment];
+      modal.style.display = 'flex';
+    }
+    
+    // Close modal
+    function closeModalFunc() {
+      modal.style.display = 'none';
+    }
+    
+    closeModal.addEventListener('click', closeModalFunc);
+    closeModalBtn.addEventListener('click', closeModalFunc);
+    
+    // Close modal when clicking outside
+    window.addEventListener('click', function(event) {
+      if (event.target === modal) {
+        closeModalFunc();
+      }
+    });
+    
+    // Add reveal animation for the wheel section
+    const wheelSection = document.getElementById('wheel-section');
+    const wheelObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    wheelObserver.observe(wheelSection);
+    wheelSection.classList.add('reveal', 'from-bottom');
+  });
 </script>
-</body>
-</html>
